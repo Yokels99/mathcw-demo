@@ -369,7 +369,7 @@ body {
 .jxgbox {
     width: 100%;
     /* Dynamic height: 300px per sub-figure, minimum 300px */
-    height: 600px;
+    height: 1200px;
 }
 
 .ai-comment {
@@ -423,6 +423,30 @@ body {
     font-size: 14px;
     line-height: 1.9;
     overflow-x: auto;
+}
+
+.step-card .step-content p {
+    margin-bottom: 10px;
+}
+
+.step-card .step-content p:last-child {
+    margin-bottom: 0;
+}
+
+.problem-text p {
+    margin-bottom: 10px;
+}
+
+.problem-text p:last-child {
+    margin-bottom: 0;
+}
+
+.answer-content p {
+    margin-bottom: 8px;
+}
+
+.answer-content p:last-child {
+    margin-bottom: 0;
 }
 
 .step-badge {
@@ -493,7 +517,7 @@ body {
 <!-- Problem -->
 <div class="problem-section">
     <h2>题目</h2>
-    <div class="problem-text">如图，在 $\triangle ABC$ 中，$\angle ACB = 90^\circ$，点 $O$ 为 $\triangle ABC$ 内一点，且满足 $\triangle AOB$，$\triangle AOC$，$\triangle BOC$ 的面积都相等，求 $(OA^2 + OB^2) : OC^2$ 的值。</div>
+    <div class="problem-text"><p>如图，在$\triangle ABC$中，$\angle ACB=90^\circ$，点$O$为$\triangle ABC$内一点，且满足$\triangle AOB$，$\triangle AOC$，$\triangle BOC$的面积都相等，求$(OA^2 + OB^2):OC^2$的值。</p></div>
 </div>
 
 <!-- Thinking Strategy -->
@@ -501,10 +525,10 @@ body {
 <div class="thinking-section">
     <button class="thinking-toggle collapsed" onclick="var b=this.nextElementSibling;b.classList.toggle('hidden');this.classList.toggle('collapsed');">思路分析</button>
     <div class="thinking-body hidden">
-        <p><span class="thinking-label">审题：</span>已知直角三角形内一点分成的三个三角形面积相等，求特定线段平方和之比。</p>
-        <p><span class="thinking-label">策略：</span>利用面积相等转化为点到直线的距离，结合直角三角形的特点，建立平面直角坐标系求解。</p>
+        <p><span class="thinking-label">审题：</span>已知直角三角形$ABC$，内部点$O$将其分为3个面积相等的小三角形，求$OA^2+OB^2$与$OC^2$的比值。</p>
+        <p><span class="thinking-label">策略：</span>采用坐标法，将直角顶点放在坐标系原点，用坐标表示各点，计算线段长度平方。</p>
         
-        <p><span class="thinking-label">突破口：</span>以直角顶点 $C$ 为原点建系，通过面积关系求出点 $O$ 的坐标，再利用两点间距离公式计算。</p>
+        <p><span class="thinking-label">突破口：</span>三个小三角形面积相等，说明$O$是$\triangle ABC$的重心，坐标为三个顶点坐标的平均值。</p>
     </div>
 </div>
 
@@ -522,37 +546,32 @@ body {
         
         <div class="step-card" data-step="1">
             <h3>第1步：建立平面直角坐标系</h3>
-            <div class="step-content">设 $BC = a$，$AC = b$。
-根据坐标系的建立，各顶点的坐标分别为：$C(0, 0)$，$B(a, 0)$，$A(0, b)$。</div>
+            <div class="step-content"><p>[构图] 新建平面直角坐标系，将点$C$置于原点$(0,0)$，$CB$放在$x$轴正半轴，$CA$放在$y$轴正半轴，设$B(b,0)$，$A(0,a)$，其中$a>0,b>0$。</p></div>
         </div>
         
-        <div class="step-card key-insight" data-step="2">
-            <h3>第2步：求点O的坐标（关键）<span class="step-badge key">关键</span></h3>
-            <div class="step-content">因为 $\triangle AOB$，$\triangle AOC$，$\triangle BOC$ 的面积都相等，所以它们各自的面积都等于 $\triangle ABC$ 面积的 $\frac{1}{3}$。
-对于 $\triangle BOC$，其面积 $S_{\triangle BOC} = \frac{1}{2} BC \cdot OD$。
-又因为 $S_{\triangle ABC} = \frac{1}{2} BC \cdot AC$，
-所以 $\frac{1}{2} BC \cdot OD = \frac{1}{3} \times \frac{1}{2} BC \cdot AC$，
-解得 $OD = \frac{1}{3} AC = \frac{1}{3} b$。
-同理，对于 $\triangle AOC$，其面积 $S_{\triangle AOC} = \frac{1}{2} AC \cdot OE$。
-所以 $\frac{1}{2} AC \cdot OE = \frac{1}{3} \times \frac{1}{2} AC \cdot BC$，
-解得 $OE = \frac{1}{3} BC = \frac{1}{3} a$。
-因为点 $O$ 在 $\triangle ABC$ 内部（即第一象限），所以点 $O$ 的坐标为 $(\frac{a}{3}, \frac{b}{3})$。</div>
+        <div class="step-card" data-step="2">
+            <h3>第2步：推导点$O$的坐标</h3>
+            <div class="step-content"><p>已知三个小三角形面积相等，因此每个小三角形的面积为$\triangle ABC$面积的$\frac{1}{3}$：<br>
+$$S_{\triangle ABC}=\frac{1}{2}ab \implies S_{\triangle AOC}=S_{\triangle BOC}=S_{\triangle AOB}=\frac{1}{6}ab$$<br>
+设$O(x,y)$：<br>
+- 对$\triangle BOC$，底$BC=b$，高为$O$的纵坐标$y$，因此$\frac{1}{2}\cdot b\cdot y=\frac{1}{6}ab$，解得$y=\frac{a}{3}$<br>
+- 对$\triangle AOC$，底$AC=a$，高为$O$的横坐标$x$，因此$\frac{1}{2}\cdot a\cdot x=\frac{1}{6}ab$，解得$x=\frac{b}{3}$</p>
+<p>因此$O$点坐标为$\left(\frac{b}{3},\frac{a}{3}\right)$。</p></div>
         </div>
         
         <div class="step-card" data-step="3">
-            <h3>第3步：计算线段长度的平方</h3>
-            <div class="step-content">利用两点间距离公式，分别计算 $OA^2$，$OB^2$，$OC^2$：
-$$OA^2 = \left(\frac{a}{3} - 0\right)^2 + \left(\frac{b}{3} - b\right)^2 = \frac{a^2}{9} + \frac{4b^2}{9}$$
-$$OB^2 = \left(\frac{a}{3} - a\right)^2 + \left(\frac{b}{3} - 0\right)^2 = \frac{4a^2}{9} + \frac{b^2}{9}$$
-$$OC^2 = \left(\frac{a}{3} - 0\right)^2 + \left(\frac{b}{3} - 0\right)^2 = \frac{a^2}{9} + \frac{b^2}{9}$$</div>
+            <h3>第3步：计算各线段长度的平方</h3>
+            <div class="step-content"><p>根据两点间距离公式：<br>
+1. $OA^2 = \left(\frac{b}{3}-0\right)^2 + \left(\frac{a}{3}-a\right)^2 = \frac{b^2}{9} + \frac{4a^2}{9}$<br>
+2. $OB^2 = \left(\frac{b}{3}-b\right)^2 + \left(\frac{a}{3}-0\right)^2 = \frac{4b^2}{9} + \frac{a^2}{9}$<br>
+3. $OC^2 = \left(\frac{b}{3}-0\right)^2 + \left(\frac{a}{3}-0\right)^2 = \frac{a^2+b^2}{9}$</p>
+<p>因此：<br>
+$$OA^2 + OB^2 = \frac{b^2}{9}+\frac{4a^2}{9}+\frac{4b^2}{9}+\frac{a^2}{9} = \frac{5(a^2+b^2)}{9}$$</p></div>
         </div>
         
         <div class="step-card" data-step="4">
-            <h3>第4步：计算所求比值</h3>
-            <div class="step-content">将上述结果代入所求表达式中进行化简：
-$$OA^2 + OB^2 = \left(\frac{a^2}{9} + \frac{4b^2}{9}\right) + \left(\frac{4a^2}{9} + \frac{b^2}{9}\right) = \frac{5a^2}{9} + \frac{5b^2}{9} = \frac{5(a^2+b^2)}{9}$$
-所以，所求比值为：
-$$(OA^2 + OB^2) : OC^2 = \frac{5(a^2+b^2)}{9} : \frac{a^2+b^2}{9} = 5$$</div>
+            <h3>第4步：计算比值</h3>
+            <div class="step-content"><p>$$(OA^2 + OB^2):OC^2 = \frac{5(a^2+b^2)}{9} : \frac{a^2+b^2}{9} = 5:1$$</p></div>
         </div>
         
     </div>
@@ -561,7 +580,8 @@ $$(OA^2 + OB^2) : OC^2 = \frac{5(a^2+b^2)}{9} : \frac{a^2+b^2}{9} = 5$$</div>
 <!-- Answer -->
 <div class="answer-section">
     <h2>答案</h2>
-    <div class="answer-content">$5$</div>
+    <div class="answer-content"><p>$\boxed{5}$（或$\boxed{5:1}$）<br>
+```</p></div>
 </div>
 
 <div class="footer">MathCW 生成 · AI 辅助教学课件</div>
@@ -647,43 +667,42 @@ document.addEventListener("DOMContentLoaded", function() {
 // === JSXGraph Visualization ===
 (function() {
     // Board init
-    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": false, "boundingbox": [-2, 6.5, 8, -2], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
+    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": true, "boundingbox": [-1, 5, 7, -1], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
 
     // Shared variable registry for cross-step references
     var el = {};
 
     // Base geometry (always visible)
     
-    el.pointC = board.create('point', [0, 0], {name: 'C', size: 3, color: '#333', fixed: true, label: {offset: [-15, -15]}});
-el.pointB = board.create('point', [6, 0], {name: 'B', size: 3, color: '#333', fixed: true, label: {offset: [10, -15]}});
-el.pointA = board.create('point', [0, 4.5], {name: 'A', size: 3, color: '#333', fixed: true, label: {offset: [-15, 10]}});
-el.lineAC = board.create('segment', [el.pointA, el.pointC], {color: '#333'});
-el.lineCB = board.create('segment', [el.pointC, el.pointB], {color: '#333'});
-el.lineAB = board.create('segment', [el.pointA, el.pointB], {color: '#333'});
-el.angleC = board.create('angle', [el.pointB, el.pointC, el.pointA], {radius: 0.4, color: '#333'});
-el.pointO = board.create('point', [2, 1.5], {name: 'O', size: 3, color: '#333', fixed: true, label: {offset: [5, 10]}});
-el.lineOA = board.create('segment', [el.pointO, el.pointA], {color: '#333'});
-el.lineOB = board.create('segment', [el.pointO, el.pointB], {color: '#333'});
-el.lineOC = board.create('segment', [el.pointO, el.pointC], {color: '#333'});
-    
 
     // Step layers (initially hidden)
     var stepLayers = {};
     
     stepLayers[1] = function() {
-        el.xAxis = board.create('arrow', [[-1.5, 0], [7.5, 0]], {color: '#E74C3C', dash: 2});
-el.yAxis = board.create('arrow', [[0, -1.5], [0, 6]], {color: '#E74C3C', dash: 2});
-el.xLabel = board.create('text', [7.3, -0.3, 'x'], {color: '#E74C3C'});
-el.yLabel = board.create('text', [-0.3, 5.8, 'y'], {color: '#E74C3C'});
+        el.pointC = board.create('point', [0,0], {name:'C', size:3, color:'#333', fixed:true, label:{offset:[-15,-15]}});
+el.pointA = board.create('point', [0,4], {name:'A', size:3, color:'#333', fixed:true, label:{offset:[-15,10]}});
+el.pointB = board.create('point', [6,0], {name:'B', size:3, color:'#333', fixed:true, label:{offset:[10,-15]}});
+el.segAC = board.create('segment', [el.pointA, el.pointC], {color:'#333', strokeWidth:2});
+el.segCB = board.create('segment', [el.pointC, el.pointB], {color:'#333', strokeWidth:2});
+el.segAB = board.create('segment', [el.pointA, el.pointB], {color:'#333', strokeWidth:2});
+el.rightAngle = board.create('angle', [el.pointB, el.pointC, el.pointA], {radius:0.3, color:'#333', rightAngleMarker:true, fillColor:'none'});
     };
     
     stepLayers[2] = function() {
-        el.pointD = board.create('point', [2, 0], {name: 'D', size: 3, color: '#E74C3C', fixed: true, label: {offset: [5, -15]}});
-el.pointE = board.create('point', [0, 1.5], {name: 'E', size: 3, color: '#E74C3C', fixed: true, label: {offset: [-15, 5]}});
-el.lineOD = board.create('segment', [el.pointO, el.pointD], {color: '#E74C3C', dash: 2});
-el.lineOE = board.create('segment', [el.pointO, el.pointE], {color: '#E74C3C', dash: 2});
-el.angleODC = board.create('angle', [el.pointC, el.pointD, el.pointO], {radius: 0.3, color: '#E74C3C'});
-el.angleOEC = board.create('angle', [el.pointC, el.pointE, el.pointO], {radius: 0.3, color: '#E74C3C'});
+        el.pointO = board.create('point', [2, 4/3], {name:'O', size:3, color:'#2E86C1', fixed:true, label:{offset:[10,10]}});
+el.segOA = board.create('segment', [el.pointO, el.pointA], {color:'#2E86C1', strokeWidth:2});
+el.segOB = board.create('segment', [el.pointO, el.pointB], {color:'#2E86C1', strokeWidth:2});
+el.segOC = board.create('segment', [el.pointO, el.pointC], {color:'#2E86C1', strokeWidth:2});
+    };
+    
+    stepLayers[3] = function() {
+        el.textOA2 = board.create('text', [0.2, 3.2, 'OA² = 2² + (-8/3)² = 100/9'], {color:'#1A5276', fontSize:14});
+el.textOB2 = board.create('text', [3.2, 1.2, 'OB² = (-4)² + (4/3)² = 160/9'], {color:'#1A5276', fontSize:14});
+el.textOC2 = board.create('text', [0.8, 0.3, 'OC² = 2² + (4/3)² = 52/9'], {color:'#1A5276', fontSize:14});
+    };
+    
+    stepLayers[4] = function() {
+        el.textResult = board.create('text', [2.2, 4.2, '(OA² + OB²):OC² = 5:1'], {color:'#27AE60', fontSize:18, fontWeight:'bold'});
     };
     
 

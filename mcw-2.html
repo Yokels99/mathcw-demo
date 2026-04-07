@@ -425,6 +425,30 @@ body {
     overflow-x: auto;
 }
 
+.step-card .step-content p {
+    margin-bottom: 10px;
+}
+
+.step-card .step-content p:last-child {
+    margin-bottom: 0;
+}
+
+.problem-text p {
+    margin-bottom: 10px;
+}
+
+.problem-text p:last-child {
+    margin-bottom: 0;
+}
+
+.answer-content p {
+    margin-bottom: 8px;
+}
+
+.answer-content p:last-child {
+    margin-bottom: 0;
+}
+
 .step-badge {
     display: inline-block;
     font-size: 11px;
@@ -493,7 +517,7 @@ body {
 <!-- Problem -->
 <div class="problem-section">
     <h2>题目</h2>
-    <div class="problem-text">如图，在平行四边形 $ABCD$ 中，$AB=3$，$BC=4$，$\angle ABC=60^\circ$，在线段 $AD$ 上取一点 $E$，使 $DE=1$，连接 $BE$，点 $M$，$N$ 分别是线段 $AE$，$BE$ 上的动点，连接 $MN$，则 $MN+\frac{1}{2}BN$ 的最小值为______。</div>
+    <div class="problem-text"><p>在平行四边形$ABCD$中，$AB=3$，$BC=4$，$\angle ABC=60^\circ$，在线段$AD$上取一点$E$，使$DE=1$，连接$BE$，点$M$，$N$分别是线段$AE$，$BE$上的动点，连接$MN$，求$MN+\frac{1}{2}BN$的最小值。</p></div>
 </div>
 
 <!-- Thinking Strategy -->
@@ -501,10 +525,12 @@ body {
 <div class="thinking-section">
     <button class="thinking-toggle collapsed" onclick="var b=this.nextElementSibling;b.classList.toggle('hidden');this.classList.toggle('collapsed');">思路分析</button>
     <div class="thinking-body hidden">
-        <p><span class="thinking-label">审题：</span>已知平行四边形边长和角度，求动点折线段 $MN+\frac{1}{2}BN$ 的最小值。</p>
-        <p><span class="thinking-label">策略：</span>利用特殊角 $30^\circ$ 的正弦值将 $\frac{1}{2}EN$ 转化为点到直线的距离，应用“垂线段最短”求解。</p>
+        <p><span class="thinking-label">审题：</span>已知平行四边形的边长、内角以及定点$E$的位置，两个动点分别在$AE$、$BE$上，求带系数的两线段和的最小值。</p>
+        <p><span class="thinking-label">策略：</span>采用胡不归最值模型，利用30°角的三角函数性质将带系数的$\frac{1}{2}BN$转化为垂线段长度，再结合平行线间垂线段最短的性质求解最小值。</p>
         
-        <p><span class="thinking-label">突破口：</span>发现 $\triangle ABE$ 为等腰三角形且底角 $\angle AEB = 30^\circ$，过点 $N$ 作 $AE$ 的垂线是解题关键。</p>
+        <p><span class="thinking-label">常见误区：</span>忽略动点的取值范围，未验证取最小值时$M$是否落在线段$AE$上，导致推导不严谨；误算角度导致线段转化错误。</p>
+        
+        <p><span class="thinking-label">突破口：</span>先推导得$\angle EBC=30^\circ$，利用直角三角形30°角对边等于斜边一半的性质，将$\frac{1}{2}BN$转化为$N$到$BC$的垂线段长。</p>
     </div>
 </div>
 
@@ -520,39 +546,31 @@ body {
 
     <div class="steps-panel" >
         
-        <div class="step-card key-insight" data-step="1">
-            <h3>第1步：【关键】分析 $\triangle ABE$ 的边角关系<span class="step-badge key">关键</span></h3>
-            <div class="step-content">在平行四边形 $ABCD$ 中，$AD \parallel BC$，$AD=BC=4$。
-因为 $AD \parallel BC$，所以 $\angle BAD = 180^\circ - \angle ABC = 180^\circ - 60^\circ = 120^\circ$。
-由题意知点 $E$ 在线段 $AD$ 上，且 $DE=1$，
-所以 $AE = AD - DE = 4 - 1 = 3$。
-又因为 $AB=3$，所以 $AB=AE=3$，即 $\triangle ABE$ 是等腰三角形。
-在 $\triangle ABE$ 中，顶角 $\angle BAE = 120^\circ$，
-所以底角 $\angle ABE = \angle AEB = \frac{180^\circ - 120^\circ}{2} = 30^\circ$。</div>
+        <div class="step-card" data-step="1">
+            <h3>第1步：推导基础角度和线段关系</h3>
+            <div class="step-content"><p>平行四边形$ABCD$中，$AD\parallel BC$且$AD=BC=4$，同旁内角互补，故$\angle BAD=180^\circ-\angle ABC=120^\circ$。<br>
+已知$DE=1$，因此$AE=AD-DE=4-1=3$，又$AB=3$，可得$\triangle ABE$为等腰三角形，$AB=AE$。<br>
+等腰$\triangle ABE$中顶角$\angle BAD=120^\circ$，因此底角$\angle ABE=\frac{180^\circ-120^\circ}{2}=30^\circ$，进一步得$\angle EBC=\angle ABC-\angle ABE=60^\circ-30^\circ=30^\circ$。</p></div>
         </div>
         
-        <div class="step-card key-insight" data-step="2">
-            <h3>第2步：【关键】转化最值问题<span class="step-badge key">关键</span></h3>
-            <div class="step-content">要求 $MN + \frac{1}{2}BN$ 的最小值。
-对于线段 $BE$ 上的任意一点 $N$，点 $M$ 在线段 $AE$ 上运动。
-根据“直线外一点到直线上各点连线中，垂线段最短”，当 $MN \perp AE$ 时，$MN$ 取得最小值。
-过点 $N$ 作 $NH \perp AD$ 于点 $H$，则 $MN \ge NH$。
-在 Rt$\triangle ENH$ 中，$\angle NEH = 30^\circ$，
-根据直角三角形中 $30^\circ$ 角所对的直角边等于斜边的一半，可得 $NH = \frac{1}{2}EN$。
-所以 $MN + \frac{1}{2}BN \ge NH + \frac{1}{2}BN = \frac{1}{2}EN + \frac{1}{2}BN = \frac{1}{2}(EN + BN)$。
-因为点 $N$ 在线段 $BE$ 上，所以 $EN + BN = BE$。
-因此，$MN + \frac{1}{2}BN \ge \frac{1}{2}BE$。
-（当点 $N$ 靠近点 $E$ 时，垂足 $H$ 在线段 $AE$ 上，此时若点 $M$ 与点 $H$ 重合，等号成立，故该最小值可以取到）</div>
+        <div class="step-card" data-step="2">
+            <h3>第2步：转化带系数的线段</h3>
+            <div class="step-content"><p>根据直角三角形中30°角的性质：过$N$作$NP\perp BC$，垂足为$P$，在$Rt\triangle BNP$中，$\angle NBP=30^\circ$，因此$NP=BN\cdot\sin30^\circ=\frac{1}{2}BN$。<br>
+此时待求式可转化为：<br>
+$$MN+\frac{1}{2}BN=MN+NP$$</p></div>
         </div>
         
         <div class="step-card" data-step="3">
-            <h3>第3步：计算 $BE$ 的长度并得出结论</h3>
-            <div class="step-content">在等腰 $\triangle ABE$ 中，$AB=AE=3$，过点 $A$ 作 $AF \perp BE$ 于点 $F$。
-根据等腰三角形“三线合一”的性质，点 $F$ 是 $BE$ 的中点，即 $BE = 2BF$。
-在 Rt$\triangle ABF$ 中，$\angle ABF = 30^\circ$，$AB=3$，
-所以 $BF = AB \cdot \cos 30^\circ = 3 \times \frac{\sqrt{3}}{2} = \frac{3\sqrt{3}}{2}$。
-因此，$BE = 2BF = 3\sqrt{3}$。
-所以 $MN + \frac{1}{2}BN$ 的最小值为 $\frac{1}{2}BE = \frac{1}{2} \times 3\sqrt{3} = \frac{3\sqrt{3}}{2}$。</div>
+            <h3>第3步：求线段和的最小值并验证动点范围</h3>
+            <div class="step-content"><p>由于$AD\parallel BC$，$M$在$AE$（$AE$为$AD$的子线段）上，$MN+NP$表示从$AD$上的点$M$到$BC$的折线段长度，根据垂线段最短，折线段长度的最小值为平行线$AD$与$BC$之间的垂直距离，即平行四边形的高。<br>
+这里验证动点取值合理性：因$AE$是$AD$的子线段，平行线$AD$与$BC$的垂线段必然与$AD$相交，且交点$M$落在线段$AE$上，完全满足$M$的动点范围要求。<br>
+取等条件：当且仅当$M$、$N$、$P$三点共线且$MP$同时垂直于$AD$、$BC$时，$MN+NP=MP$，取到最小值。</p></div>
+        </div>
+        
+        <div class="step-card" data-step="4">
+            <h3>第4步：计算平行四边形的高</h3>
+            <div class="step-content"><p>在$Rt\triangle ABH$中，$AB=3$，$\angle ABH=60^\circ$，因此：<br>
+$$AH=AB\cdot\sin60^\circ=3\times\frac{\sqrt{3}}{2}=\frac{3\sqrt{3}}{2}$$</p></div>
         </div>
         
     </div>
@@ -561,7 +579,8 @@ body {
 <!-- Answer -->
 <div class="answer-section">
     <h2>答案</h2>
-    <div class="answer-content">$\frac{3\sqrt{3}}{2}$</div>
+    <div class="answer-content"><p>$\frac{3\sqrt{3}}{2}$<br>
+```</p></div>
 </div>
 
 <div class="footer">MathCW 生成 · AI 辅助教学课件</div>
@@ -647,50 +666,45 @@ document.addEventListener("DOMContentLoaded", function() {
 // === JSXGraph Visualization ===
 (function() {
     // Board init
-    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": false, "boundingbox": [-1.5, 4.5, 7, -1.5], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
+    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": false, "boundingbox": [-1, 4, 7, -1], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
 
     // Shared variable registry for cross-step references
     var el = {};
 
     // Base geometry (always visible)
     
-    el.pointB = board.create('point', [0, 0], {name: 'B', size: 3, color: '#333', fixed: true, label: {offset: [-15, -15]}});
-el.pointC = board.create('point', [4, 0], {name: 'C', size: 3, color: '#333', fixed: true, label: {offset: [10, -15]}});
-el.pointA = board.create('point', [1.5, 1.5 * Math.sqrt(3)], {name: 'A', size: 3, color: '#333', fixed: true, label: {offset: [-15, 15]}});
-el.pointD = board.create('point', [5.5, 1.5 * Math.sqrt(3)], {name: 'D', size: 3, color: '#333', fixed: true, label: {offset: [10, 15]}});
-el.pointE = board.create('point', [4.5, 1.5 * Math.sqrt(3)], {name: 'E', size: 3, color: '#333', fixed: true, label: {offset: [0, 15]}});
-el.polyABCD = board.create('polygon', [el.pointA, el.pointB, el.pointC, el.pointD], {borders: {strokeColor: '#333', strokeWidth: 2}, fillColor: 'none'});
-el.segBE = board.create('segment', [el.pointB, el.pointE], {strokeColor: '#333', strokeWidth: 2});
-el.segAE = board.create('segment', [el.pointA, el.pointE], {visible: false});
-el.pointN = board.create('glider', [3, Math.sqrt(3), el.segBE], {name: 'N', size: 5, color: '#E74C3C', label: {offset: [10, -15]}});
-el.pointM = board.create('glider', [2.5, 1.5 * Math.sqrt(3), el.segAE], {name: 'M', size: 5, color: '#E74C3C', label: {offset: [-5, 15]}});
-el.segMN = board.create('segment', [el.pointM, el.pointN], {strokeColor: '#2E86C1', strokeWidth: 2});
+    el.pointB = board.create('point', [0, 0], {name:'B', size:3, color:'#333', fixed:true, label:{offset:[-15,-15]}});
+el.pointC = board.create('point', [4, 0], {name:'C', size:3, color:'#333', fixed:true, label:{offset:[10,-15]}});
+var ah = 3 * Math.sqrt(3) / 2;
+el.pointA = board.create('point', [1.5, ah], {name:'A', size:3, color:'#333', fixed:true, label:{offset:[0,15]}});
+el.pointD = board.create('point', [5.5, ah], {name:'D', size:3, color:'#333', fixed:true, label:{offset:[0,15]}});
+el.pointE = board.create('point', [4.5, ah], {name:'E', size:3, color:'#333', fixed:true, label:{offset:[0,15]}});
+el.lineAB = board.create('segment', [el.pointA, el.pointB], {color:'#333', strokeWidth:2});
+el.lineBC = board.create('segment', [el.pointB, el.pointC], {color:'#333', strokeWidth:2});
+el.lineCD = board.create('segment', [el.pointC, el.pointD], {color:'#333', strokeWidth:2});
+el.lineDA = board.create('segment', [el.pointD, el.pointA], {color:'#333', strokeWidth:2});
+el.lineBE = board.create('segment', [el.pointB, el.pointE], {color:'#333', strokeWidth:2});
     
 
     // Step layers (initially hidden)
     var stepLayers = {};
     
     stepLayers[1] = function() {
-        el.textAB = board.create('text', [0.3, 1.5, '3'], {color: '#1A5276', fontSize: 14});
-el.textAD = board.create('text', [3.5, 2.8, '4'], {color: '#1A5276', fontSize: 14});
-el.angleBAD = board.create('angle', [el.pointD, el.pointA, el.pointB], {radius: 0.5, name: '120°', color: '#1A5276'});
-el.textAE = board.create('text', [3, 2.3, '3'], {color: '#1A5276', fontSize: 14});
-el.angleAEB = board.create('angle', [el.pointB, el.pointE, el.pointA], {radius: 0.6, name: '30°', color: '#1A5276'});
+        el.angleEBC = board.create('angle', [el.pointC, el.pointB, el.pointE], {radius:0.6, color:'#2E86C1', label:{offset:[18,8], fontSize:14, color:'#1A5276'}});
+el.textAE = board.create('text', [3, ah + 0.2, 'AE=3'], {color:'#1A5276', fontSize:14, fixed:true});
     };
     
     stepLayers[2] = function() {
-        el.pointH = board.create('point', [function() { return el.pointN.X(); }, function() { return el.pointA.Y(); }], {name: 'H', size: 3, color: '#333', label: {offset: [0, 15]}});
-el.segNH = board.create('segment', [el.pointN, el.pointH], {strokeColor: '#E74C3C', strokeWidth: 2, dash: 2});
-el.angleNHA = board.create('angle', [el.pointN, el.pointH, el.pointA], {radius: 0.3, color: '#E74C3C'});
+        el.pointN = board.create('glider', [0.4, 0, el.lineBE], {fixed:true, size:3, color:'#333', name:'N', label:{offset:[10,10]}});
+el.pointP = board.create('point', [function(){return el.pointN.X()}, 0], {fixed:true, size:2, color:'#E74C3C', name:'P', label:{offset:[0,-15]}});
+el.lineNP = board.create('segment', [el.pointN, el.pointP], {color:'#E74C3C', dash:2, strokeWidth:2});
+el.textNP = board.create('text', [function(){return el.pointN.X() + 0.1}, function(){return el.pointN.Y()/2}, 'NP=\\frac{1}{2}BN'], {color:'#1A5276', fontSize:14, fixed:true});
     };
     
     stepLayers[3] = function() {
-        el.lineBE_full = board.create('line', [el.pointB, el.pointE], {visible: false});
-el.perpAF = board.create('perpendicular', [el.lineBE_full, el.pointA], {visible: false});
-el.pointF = board.create('intersection', [el.lineBE_full, el.perpAF], {name: 'F', size: 3, color: '#333', label: {offset: [10, -15]}});
-el.segAF = board.create('segment', [el.pointA, el.pointF], {strokeColor: '#E74C3C', strokeWidth: 2, dash: 2});
-el.angleAFE = board.create('angle', [el.pointA, el.pointF, el.pointE], {radius: 0.3, color: '#E74C3C'});
-el.textResult = board.create('text', [1, -1, 'MN + 1/2 BN 的最小值为 3√3 / 2'], {color: '#27AE60', fontSize: 16, fixed: true});
+        el.pointH = board.create('point', [1.5, 0], {fixed:true, size:3, color:'#27AE60', name:'H', label:{offset:[0,-15]}});
+el.lineAH = board.create('segment', [el.pointA, el.pointH], {color:'#27AE60', strokeWidth:3});
+el.textAH = board.create('text', [0.8, ah/2, 'AH=\\frac{3\\sqrt{3}}{2}(最小值)'], {color:'#1A5276', fontSize:14, fixed:true});
     };
     
 

@@ -369,7 +369,7 @@ body {
 .jxgbox {
     width: 100%;
     /* Dynamic height: 300px per sub-figure, minimum 300px */
-    height: 600px;
+    height: 1500px;
 }
 
 .ai-comment {
@@ -423,6 +423,30 @@ body {
     font-size: 14px;
     line-height: 1.9;
     overflow-x: auto;
+}
+
+.step-card .step-content p {
+    margin-bottom: 10px;
+}
+
+.step-card .step-content p:last-child {
+    margin-bottom: 0;
+}
+
+.problem-text p {
+    margin-bottom: 10px;
+}
+
+.problem-text p:last-child {
+    margin-bottom: 0;
+}
+
+.answer-content p {
+    margin-bottom: 8px;
+}
+
+.answer-content p:last-child {
+    margin-bottom: 0;
 }
 
 .step-badge {
@@ -493,15 +517,12 @@ body {
 <!-- Problem -->
 <div class="problem-section">
     <h2>题目</h2>
-    <div class="problem-text">9. 在平面直角坐标系 $xOy$ 中，对于不在坐标轴上的点 $P(m, n)$，给出如下定义：取点 $A(0, n)$ 与点 $B(m, 0)$，以 $AB$ 为直角边作等腰 $\text{Rt}\triangle ABC$，使 $\angle BAC = 90^\circ$，且点 $C$ 与点 $P$ 在同一象限内，则称点 $C$ 为点 $P$ 的“对应点”，$\triangle ABC$ 为点 $P$ 的“对应三角形”.
-
-（1）已知点 $P$ 的“对应点”为点 $C$.
-① 若点 $P$ 的坐标为 $(3, 1)$，则点 $C$ 的坐标为______；
-② 若点 $C$ 的坐标为 $(-2, 3)$，则点 $P$ 的坐标为______；
-
-（2）已知点 $P(m, n)$，过点 $P$ 作 $x$ 轴的垂线 $l$，当直线 $l$ 恰好将点 $P$ 的“对应三角形”的面积分成两个相等的部分时，求 $m, n$ 满足的数量关系；
-
-（3）已知点 $P(m, n)$，且满足 $m^2 + n^2 = k \ (k>0)$ 为定值，点 $C$ 为点 $P$ 的“对应点”，若 $OC$ 的最大值为 $2$，直接写出 $k$ 的值.</div>
+    <div class="problem-text"><p>在平面直角坐标系$xOy$中，对于不在坐标轴上的点$P(m,n)$，给出如下定义：取点$A(0,n)$与点$B(m,0)$，以$AB$为直角边作等腰$\text{Rt}\triangle ABC$，使$\angle BAC=90^\circ$，且点$C$与点$P$在同一象限内，则称点$C$为点$P$的“对应点”，$\triangle ABC$为点$P$的“对应三角形”。<br>
+（1）已知点$P$的“对应点”为点$C$。<br>
+①若点$P$的坐标为$(3,1)$，则点$C$的坐标为$\underline{\quad\quad\quad\quad}$；<br>
+②若点$C$的坐标为$(-2,3)$，则点$P$的坐标为$\underline{\quad\quad\quad\quad}$；<br>
+（2）已知点$P(m,n)$，过点$P$作$x$轴的垂线$l$，当直线$l$恰好将点$P$的“对应三角形”的面积分成两个相等的部分时，求$m,n$满足的数量关系；<br>
+（3）已知点$P(m,n)$，且满足$m^2+n^2=k$（$k>0$）为定值，点$C$为点$P$的“对应点”，若$OC$的最大值为2，直接写出$k$的值。</p></div>
 </div>
 
 <!-- Thinking Strategy -->
@@ -509,10 +530,12 @@ body {
 <div class="thinking-section">
     <button class="thinking-toggle collapsed" onclick="var b=this.nextElementSibling;b.classList.toggle('hidden');this.classList.toggle('collapsed');">思路分析</button>
     <div class="thinking-body hidden">
-        <p><span class="thinking-label">审题：</span>题目定义了由点 $P$ 生成等腰直角 $\triangle ABC$ 及对应点 $C$ 的规则，要求根据定义求坐标、探究面积平分条件及距离的最值。</p>
-        <p><span class="thinking-label">策略：</span>利用互相垂直直线的斜率关系和两点间距离公式，先求出点 $C$ 坐标的一般表达式；再将面积平分转化为直线过三角形中点；最后利用齐次式的判别式法求极值。</p>
+        <p><span class="thinking-label">审题：</span>本题给出了“对应点”“对应三角形”的自定义概念，需要依次求解对应点坐标、坐标满足的数量关系、定值$k$，核心是先建立$C$点与$P$点的坐标对应关系。</p>
+        <p><span class="thinking-label">策略：</span>首先通过构造全等三角形推导$C$点坐标的表达式；结合三角形中线平分面积的性质求解第（2）问；第（3）问将$OC^2$转化为关于坐标的表达式，结合已知条件转化为一元二次方程，利用判别式非负求最值，避免使用超纲知识。</p>
         
-        <p><span class="thinking-label">突破口：</span>根据 $\angle BAC = 90^\circ$ 和 $AB=AC$，结合点 $C$ 与点 $P$ 同象限的约束，分类讨论写出点 $C$ 坐标关于 $m, n$ 的表达式是解题的关键。</p>
+        <p><span class="thinking-label">常见误区：</span>忽略$C$与$P$同象限的条件导致坐标符号错误；第（3）问使用高中参数方程、三角函数等超纲方法求解。</p>
+        
+        <p><span class="thinking-label">突破口：</span>全等三角形证明得到$C$点坐标表达式；第（3）问通过换元将最值问题转化为一元二次方程实根存在性问题，用判别式求解。</p>
     </div>
 </div>
 
@@ -528,81 +551,59 @@ body {
 
     <div class="steps-panel" >
         
-        <div class="step-card key-insight" data-step="1">
-            <h3>第1步：[关键] 探究对应点 $C$ 的坐标规律<span class="step-badge key">关键</span></h3>
-            <div class="step-content">已知 $A(0, n), B(m, 0)$，因为点 $P(m, n)$ 不在坐标轴上，所以 $m \neq 0, n \neq 0$。
-直线 $AB$ 的斜率 $k_{AB} = \frac{0-n}{m-0} = -\frac{n}{m}$。
-因为 $\triangle ABC$ 是以 $AB$ 为直角边的等腰直角三角形，且 $\angle BAC = 90^\circ$，所以 $AC \perp AB$ 且 $AC = AB$。
-直线 $AC$ 的斜率 $k_{AC} = -\frac{1}{k_{AB}} = \frac{m}{n}$。
-直线 $AC$ 的方程为 $y - n = \frac{m}{n}(x - 0)$，即 $y = \frac{m}{n}x + n$。
-设 $C(x, y)$，由 $AC^2 = AB^2$ 得：
-$$x^2 + (y-n)^2 = m^2 + (-n)^2$$
-将 $y-n = \frac{m}{n}x$ 代入上式：
-$$x^2 + \left(\frac{m}{n}x\right)^2 = m^2 + n^2$$
-$$x^2 \left(1 + \frac{m^2}{n^2}\right) = m^2 + n^2$$
-$$x^2 \cdot \frac{n^2+m^2}{n^2} = m^2 + n^2$$
-解得 $x^2 = n^2$，所以 $x = n$ 或 $x = -n$。
-- 当 $x = n$ 时，$y = \frac{m}{n} \cdot n + n = m+n$，此时对应点记为 $C_1(n, m+n)$。
-- 当 $x = -n$ 时，$y = \frac{m}{n} \cdot (-n) + n = n-m$，此时对应点记为 $C_2(-n, n-m)$。
-
-根据题意，点 $C$ 与点 $P(m, n)$ 在同一象限内：
-① 若 $P(m, n)$ 在第一、三象限，则 $m, n$ 同号。$C_1$ 的横坐标 $n$ 与 $m$ 同号，纵坐标 $m+n$ 也与 $n$ 同号，故 $C_1$ 与 $P$ 同象限；而 $C_2$ 的横坐标 $-n$ 与 $m$ 异号，不符。所以此时 <strong>$C(n, m+n)$</strong>。
-② 若 $P(m, n)$ 在第二、四象限，则 $m, n$ 异号。$C_1$ 的横坐标 $n$ 与 $m$ 异号，不符；$C_2$ 的横坐标 $-n$ 与 $m$ 同号，且纵坐标 $n-m$ 的符号与 $n$ 相同（例如 $n>0, m<0$ 时 $n-m>0$），故 $C_2$ 与 $P$ 同象限。所以此时 <strong>$C(-n, n-m)$</strong>。</div>
+        <div class="step-card" data-step="1">
+            <h3>第1步：推导$C$点与$P$点的坐标对应关系</h3>
+            <div class="step-content"><p>[构图] 新建平面直角坐标系，标注$P(m,n)$、$A(0,n)$、$B(m,0)$，过$C$作$CD\perp y$轴于$D$。<br>
+- 证明$\triangle CDA \cong \triangle AOB$：<br>
+  $\angle CDA=\angle AOB=90^\circ$，$\angle BAC=90^\circ$，故$\angle CAD+\angle OAB=90^\circ$；又$\text{Rt}\triangle AOB$中$\angle OAB+\angle ABO=90^\circ$，因此$\angle CAD=\angle ABO$，结合$AC=AB$（等腰直角三角形直角边相等），由AAS可证全等。<br>
+- 由全等得$CD=OA=|n|$，$AD=OB=|m|$，结合$C$与$P$同象限：<br>
+  1. 若$P$在一、三象限（$m,n$同号）：$C$横坐标为$n$，纵坐标为$m+n$，即$C(n, m+n)$；<br>
+  2. 若$P$在二、四象限（$m,n$异号）：$C$横坐标为$-n$，纵坐标为$n-m$，即$C(-n, n-m)$。</p></div>
         </div>
         
         <div class="step-card" data-step="2">
-            <h3>第2步：解答第（1）问</h3>
-            <div class="step-content">① 若 $P(3, 1)$，此时 $m=3, n=1$，同号（在第一象限）。
-代入 $C(n, m+n)$，得到点 $C$ 的坐标为 $(1, 3+1)$，即 <strong>$(1, 4)$</strong>。
-
-② 若 $C(-2, 3)$，点 $C$ 在第二象限，则点 $P(m, n)$ 也在第二象限，此时 $m<0, n>0$，异号。
-代入 $C(-n, n-m)$，有：
-$$\begin{cases} -n = -2 \\ n-m = 3 \end{cases}$$
-解得 $n = 2, m = -1$。
-所以点 $P$ 的坐标为 <strong>$(-1, 2)$</strong>。</div>
+            <h3>第2步：求解第（1）小问</h3>
+            <div class="step-content"><p>① 点$P(3,1)$在第一象限，$m,n$同号，代入坐标公式得$C(n, m+n)=(1, 3+1)=(1,4)$。<br>
+② 点$C(-2,3)$在第二象限，故$P$也在第二象限（$m<0,n>0$，异号），代入坐标公式：<br>
+  横坐标：$-n=-2 \implies n=2$；纵坐标：$n-m=3 \implies 2-m=3 \implies m=-1$，故$P(-1,2)$。</p></div>
         </div>
         
         <div class="step-card" data-step="3">
-            <h3>第3步：解答第（2）问</h3>
-            <div class="step-content">过点 $P(m, n)$ 作 $x$ 轴的垂线 $l$，则直线 $l$ 的方程为 $x = m$。
-注意到点 $B(m, 0)$ 的横坐标也是 $m$，所以直线 $l$ 经过 $\triangle ABC$ 的顶点 $B$。
-要使经过顶点 $B$ 的直线平分 $\triangle ABC$ 的面积，该直线必须是 $\triangle ABC$ 的中线，即直线 $l$ 必须经过边 $AC$ 的中点 $M$。
-分两种情况讨论：
-① 当 $m, n$ 同号时，$C(n, m+n)$，$A(0, n)$。
-线段 $AC$ 的中点 $M$ 的坐标为 $\left(\frac{0+n}{2}, \frac{n+m+n}{2}\right)$，即 $\left(\frac{n}{2}, \frac{m+2n}{2}\right)$。
-因为点 $M$ 在直线 $x = m$ 上，所以 $\frac{n}{2} = m$，即 <strong>$n = 2m$</strong>。
-② 当 $m, n$ 异号时，$C(-n, n-m)$，$A(0, n)$。
-线段 $AC$ 的中点 $M$ 的坐标为 $\left(\frac{0-n}{2}, \frac{n+n-m}{2}\right)$，即 $\left(-\frac{n}{2}, \frac{2n-m}{2}\right)$。
-因为点 $M$ 在直线 $x = m$ 上，所以 $-\frac{n}{2} = m$，即 <strong>$n = -2m$</strong>。
-综上所述，$m, n$ 满足的数量关系为 <strong>$n = 2m$ 或 $n = -2m$</strong>（也可写为 $n = \pm 2m$ 或 $|n| = 2|m|$）。</div>
+            <h3>第3步：求解第（2）小问</h3>
+            <div class="step-content"><p>过$P$垂直于$x$轴的直线$l$的方程为$x=m$，点$B(m,0)$在直线$l$上。<br>
+三角形的中线平分面积，因此直线$l$平分$\triangle ABC$面积说明$l$是$\triangle ABC$过$B$的中线，即$l$与$AC$的交点为$AC$的中点。<br>
+$AC$中点的横坐标为$\frac{x_A+x_C}{2}=\frac{x_C}{2}$，该点在$x=m$上，故$\frac{x_C}{2}=m \implies x_C=2m$：<br>
+1. 若$m,n$同号：$x_C=n=2m \implies n=2m$，符合同号要求；<br>
+2. 若$m,n$异号：$x_C=-n=2m \implies n=-2m$，符合异号要求。<br>
+综上，$m,n$满足$n=\pm 2m$（或$n^2=4m^2$）。</p></div>
         </div>
         
-        <div class="step-card key-insight" data-step="4">
-            <h3>第4步：[关键] 利用判别式法求 $OC$ 的最大值<span class="step-badge key">关键</span></h3>
-            <div class="step-content">已知 $m^2 + n^2 = k \ (k>0)$。
-分两种情况计算 $OC^2$：
-① 当 $m, n$ 同号时，$C(n, m+n)$。
-$$OC^2 = n^2 + (m+n)^2 = m^2 + 2mn + 2n^2$$
-② 当 $m, n$ 异号时，$C(-n, n-m)$。
-$$OC^2 = (-n)^2 + (n-m)^2 = m^2 - 2mn + 2n^2$$
-统一写成 $OC^2 = m^2 \pm 2mn + 2n^2$。
-设 $OC^2 = u$，由于 $m^2 + n^2 = k$，我们可以构造齐次式：
-$$u = \frac{m^2 \pm 2mn + 2n^2}{m^2 + n^2} \cdot k$$
-因为 $m \neq 0$，分子分母同除以 $m^2$，并设 $t = \frac{n}{m}$，则：
-$$\frac{u}{k} = \frac{1 \pm 2t + 2t^2}{1 + t^2}$$
-设 $y = \frac{u}{k}$，整理得关于 $t$ 的一元二次方程：
-$$y(1 + t^2) = 2t^2 \pm 2t + 1 \implies (y-2)t^2 \mp 2t + (y-1) = 0$$
-当 $y=2$ 时，$\mp 2t + 1 = 0 \implies t = \pm \frac{1}{2}$，此时 $y$ 可以取到 $2$。
-当 $y \neq 2$ 时，因为 $t$ 是实数，该方程有实数根，故判别式 $\Delta \ge 0$：
-$$\Delta = (\mp 2)^2 - 4(y-2)(y-1) \ge 0$$
-$$4 - 4(y^2 - 3y + 2) \ge 0$$
-$$y^2 - 3y + 1 \le 0$$
-解得 $\frac{3-\sqrt{5}}{2} \le y \le \frac{3+\sqrt{5}}{2}$。
-因为 $\frac{3+\sqrt{5}}{2} > 2$，所以 $y$ 的最大值为 $\frac{3+\sqrt{5}}{2}$。
-即 $OC^2$ 的最大值为 $\frac{3+\sqrt{5}}{2}k$。
-已知 $OC$ 的最大值为 $2$，所以 $OC^2$ 的最大值为 $4$：
-$$\frac{3+\sqrt{5}}{2}k = 4$$
-$$k = \frac{8}{3+\sqrt{5}} = \frac{8(3-\sqrt{5})}{(3+\sqrt{5})(3-\sqrt{5})} = \frac{8(3-\sqrt{5})}{4} = 6 - 2\sqrt{5}$$</div>
+        <div class="step-card" data-step="4">
+            <h3>第4步：求解第（3）小问</h3>
+            <div class="step-content"><p>要求$OC$的最大值，即求$OC^2=x_C^2+y_C^2$的最大值（$OC$为非负数），设$S=OC^2$。<br>
+#### 情况1：$m,n$同号<br>
+此时$C(n, m+n)$，设$C(x,y)$，则$x=n$，$y=m+n$，因此$n=x$，$m=y-x$。<br>
+代入$m^2+n^2=k$得：<br>
+$$(y-x)^2 + x^2 =k \implies y^2 -2xy +2x^2 =k$$<br>
+将$y^2=S-x^2$代入上式：<br>
+$$S-x^2 -2xy +2x^2 =k \implies x^2 + S -2xy =k \implies 2xy=x^2+S-k$$<br>
+两边平方消去$y$：<br>
+$$4x^2y^2=(x^2+S-k)^2$$<br>
+再代入$y^2=S-x^2$：<br>
+$$4x^2(S-x^2)=(x^2+S-k)^2$$<br>
+整理为关于$u=x^2$（$u\geq0$）的一元二次方程：<br>
+$$5u^2 -2(S+k)u + (S-k)^2=0$$<br>
+方程有非负实根的条件为判别式$\Delta\geq0$：<br>
+$$\Delta=[-2(S+k)]^2 -4\times5\times(S-k)^2 \geq0$$<br>
+化简得：<br>
+$$(S+k)^2 -5(S-k)^2\geq0 \implies S^2-3kS +k^2 \leq0$$<br>
+解一元二次方程$S^2-3kS +k^2=0$得根：<br>
+$$S=\frac{3k\pm\sqrt{5}k}{2}$$<br>
+因此$S$的最大值为$\frac{(3+\sqrt{5})k}{2}$。<br>
+#### 情况2：$m,n$异号<br>
+同理推导可得$S$的最大值同样为$\frac{(3+\sqrt{5})k}{2}$。<br>
+已知$OC$最大值为2，故$S_{\text{max}}=2^2=4$：<br>
+$$\frac{(3+\sqrt{5})k}{2}=4 \implies k=\frac{8}{3+\sqrt{5}}=6-2\sqrt{5}$$</p></div>
         </div>
         
     </div>
@@ -611,9 +612,9 @@ $$k = \frac{8}{3+\sqrt{5}} = \frac{8(3-\sqrt{5})}{(3+\sqrt{5})(3-\sqrt{5})} = \f
 <!-- Answer -->
 <div class="answer-section">
     <h2>答案</h2>
-    <div class="answer-content">（1）① $(1, 4)$ ；② $(-1, 2)$
-（2）$n = 2m$ 或 $n = -2m$
-（3）$k = 6 - 2\sqrt{5}$</div>
+    <div class="answer-content"><p>（1）① $\boldsymbol{(1,4)}$；② $\boldsymbol{(-1,2)}$<br>
+（2）$\boldsymbol{n=\pm 2m}$（或$\boldsymbol{n^2=4m^2}$）<br>
+（3）$\boldsymbol{6-2\sqrt{5}}$</p></div>
 </div>
 
 <div class="footer">MathCW 生成 · AI 辅助教学课件</div>
@@ -699,7 +700,7 @@ document.addEventListener("DOMContentLoaded", function() {
 // === JSXGraph Visualization ===
 (function() {
     // Board init
-    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": true, "boundingbox": [-2, 8, 6, -2], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
+    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": true, "boundingbox": [-2, 6, 6, -2], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
 
     // Shared variable registry for cross-step references
     var el = {};
@@ -711,22 +712,33 @@ document.addEventListener("DOMContentLoaded", function() {
     var stepLayers = {};
     
     stepLayers[1] = function() {
-        el.pointP = board.create('point', [2, 4], {name:'P(m,n)', size:3, color:'#333', fixed:true, label:{offset:[10, -10]}});
-el.pointA = board.create('point', [0, 4], {name:'A(0,n)', size:3, color:'#333', fixed:true, label:{offset:[-45, 10]}});
-el.pointB = board.create('point', [2, 0], {name:'B(m,0)', size:3, color:'#333', fixed:true, label:{offset:[10, -15]}});
-el.linePA = board.create('segment', [el.pointP, el.pointA], {color:'#999', dash:2});
-el.linePB = board.create('segment', [el.pointP, el.pointB], {color:'#999', dash:2});
-el.lineAB = board.create('segment', [el.pointA, el.pointB], {color:'#E74C3C', dash:2});
-el.pointC = board.create('point', [4, 6], {name:'C', size:3, color:'#E74C3C', fixed:true, label:{offset:[10, 10]}});
-el.lineAC = board.create('segment', [el.pointA, el.pointC], {color:'#E74C3C', dash:2});
-el.lineBC = board.create('segment', [el.pointB, el.pointC], {color:'#E74C3C', dash:2});
-el.angleA = board.create('angle', [el.pointB, el.pointA, el.pointC], {radius:0.5, color:'#E74C3C'});
+        el.pointO = board.create('point', [0,0], {name:'O', size:3, color:'#333', fixed:true, label:{offset:[-15,-15]}});
+el.pointA = board.create('point', [0,1], {name:'A(0,n)', size:3, color:'#333', fixed:true, label:{offset:[-30,0]}});
+el.pointB = board.create('point', [3,0], {name:'B(m,0)', size:3, color:'#333', fixed:true, label:{offset:[0,-15]}});
+el.pointP = board.create('point', [3,1], {name:'P(m,n)', size:3, color:'#333', fixed:true, label:{offset:[15,0]}});
+    };
+    
+    stepLayers[2] = function() {
+        el.pointC = board.create('point', [1,4], {name:'C', size:3, color:'#2E86C1', fixed:true, label:{offset:[0,15]}});
+el.pointD = board.create('point', [0,4], {name:'D', size:3, color:'#333', fixed:true, label:{offset:[-15,0]}});
+el.lineCD = board.create('segment', [el.pointC, el.pointD], {color:'#E74C3C', dash:2, strokeWidth:2});
+el.lineAB = board.create('segment', [el.pointA, el.pointB], {color:'#333', strokeWidth:2});
+el.lineAC = board.create('segment', [el.pointA, el.pointC], {color:'#333', strokeWidth:2});
+el.lineBC = board.create('segment', [el.pointB, el.pointC], {color:'#333', strokeWidth:2});
     };
     
     stepLayers[3] = function() {
-        el.lineL = board.create('line', [el.pointB, el.pointP], {color:'#2E86C1', dash:2});
-el.pointM = board.create('point', [2, 5], {name:'M', size:3, color:'#2E86C1', fixed:true, label:{offset:[-20, 10]}});
-el.textM = board.create('text', [0.5, 5.5, 'M为AC中点'], {color:'#1A5276', fontSize: 14});
+        el.polyCDA = board.create('polygon', [el.pointC, el.pointD, el.pointA], {fillColor:'#2E86C1', fillOpacity:0.2, borders:{strokeWidth:0}});
+el.polyAOB = board.create('polygon', [el.pointA, el.pointO, el.pointB], {fillColor:'#27AE60', fillOpacity:0.2, borders:{strokeWidth:0}});
+    };
+    
+    stepLayers[4] = function() {
+        el.lineL = board.create('line', [3, 0, 1], {color:'#E74C3C', dash:2, strokeWidth:2});
+el.midAC = board.create('midpoint', [el.pointA, el.pointC], {name:'AC中点', size:2, color:'#E74C3C', fixed:true, label:{offset:[15,0]}});
+    };
+    
+    stepLayers[5] = function() {
+        el.lineOC = board.create('segment', [el.pointO, el.pointC], {color:'#27AE60', strokeWidth:3});
     };
     
 

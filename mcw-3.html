@@ -369,7 +369,7 @@ body {
 .jxgbox {
     width: 100%;
     /* Dynamic height: 300px per sub-figure, minimum 300px */
-    height: 900px;
+    height: 1500px;
 }
 
 .ai-comment {
@@ -423,6 +423,30 @@ body {
     font-size: 14px;
     line-height: 1.9;
     overflow-x: auto;
+}
+
+.step-card .step-content p {
+    margin-bottom: 10px;
+}
+
+.step-card .step-content p:last-child {
+    margin-bottom: 0;
+}
+
+.problem-text p {
+    margin-bottom: 10px;
+}
+
+.problem-text p:last-child {
+    margin-bottom: 0;
+}
+
+.answer-content p {
+    margin-bottom: 8px;
+}
+
+.answer-content p:last-child {
+    margin-bottom: 0;
 }
 
 .step-badge {
@@ -493,11 +517,11 @@ body {
 <!-- Problem -->
 <div class="problem-section">
     <h2>题目</h2>
-    <div class="problem-text">8. 在 $\triangle ABC$ 中，$\angle BAC = 90^\circ$，$AB = AC$，$D$ 为 $BC$ 上一点，满足 $\angle CAD = 60^\circ$。
-(1) 如图 1，若 $AD = 2$，直接写出 $AC$ 的长为 \_\_\_\_\_\_\_\_\_\_。
-(2) 如图 2，$E$ 在 $AD$ 的延长线上，连接 $CE$，点 $D$ 关于 $CE$ 的对称点为 $F$，连接 $EF$，$CF$，若恰有 $\angle DCE + \angle ADB = \angle AEF$ 成立。
-① 求证：$EF \parallel AC$；
-② 点 $G$ 为线段 $AC$ 上一点（不与 $A$，$C$ 重合），连接 $FG$，写出一个 $k$ 的值，使得命题“如果 $\frac{AG}{DE} = k^2$，那么 $\frac{BD+FG}{CE} = k$”成立，并证明。</div>
+    <div class="problem-text"><p>在$\triangle ABC$中，$\angle BAC=90^\circ$，$AB=AC$，$D$为$BC$上一点，满足$\angle CAD=60^\circ$。<br>
+（1）如图1，若$AD=2$，直接写出$AC$的长为$\underline{\quad\quad\quad}$。<br>
+（2）如图2，$E$在$AD$的延长线上，连接$CE$，点$D$关于$CE$的对称点为$F$，连接$EF$，$CF$，若恰有$\angle DCE+\angle ADB=\angle AEF$成立。<br>
+①求证：$EF\parallel AC$；<br>
+②点$G$为线段$AC$上一点（不与$A$，$C$重合），连接$FG$，写出一个$k$的值，使得命题“如果$\frac{AG}{DE}=k^2$，那么$\frac{BD+FG}{CE}=k$”成立，并证明。</p></div>
 </div>
 
 <!-- Thinking Strategy -->
@@ -505,10 +529,12 @@ body {
 <div class="thinking-section">
     <button class="thinking-toggle collapsed" onclick="var b=this.nextElementSibling;b.classList.toggle('hidden');this.classList.toggle('collapsed');">思路分析</button>
     <div class="thinking-body hidden">
-        <p><span class="thinking-label">审题：</span>已知等腰直角三角形和特殊角 $60^\circ$，求线段长并探究线段间的比例关系。</p>
-        <p><span class="thinking-label">策略：</span>通过作高线构造特殊直角三角形求解长度；利用角度推导证明等边三角形，结合勾股定理建立线段联系。</p>
+        <p><span class="thinking-label">审题：</span>已知等腰直角$\triangle ABC$，$\angle CAD=60^\circ$，第一问已知$AD$长度求$AC$；第二问给出对称点和角度关系，先证平行，再验证固定$k$值使命题成立。</p>
+        <p><span class="thinking-label">策略：</span>第一问优先采用初中常用的直角三角形构造法求解，也可通过正弦定理拓展计算；第二问①利用对称的等角性质，结合三角形内角和推导角度，用同旁内角互补证平行，同时推导$\triangle ACE$为等边三角形得到$AC=CE$的核心关系；②利用等边三角形和对称的边角性质，结合正弦定理、余弦定理推导线段长度，验证比例关系。</p>
         
-        <p><span class="thinking-label">突破口：</span>第一问作 $AC$ 边上的高；第二问证明 $\triangle ACE$ 为等边三角形，将 $CD$ 与 $FG$ 转化到直角三角形中计算比较。</p>
+        <p><span class="thinking-label">常见误区：</span>①容易忽略对称带来的角相等关系，漏证$\triangle ACE$为等边三角形，导致后续$AC$与$CE$的等量关系误用；②余弦定理计算$FG$时容易出现角度代换或代数化简错误。</p>
+        
+        <p><span class="thinking-label">突破口：</span>第二问①利用角度条件推导得$\angle CED=60^\circ$，进而得到$\triangle ACE$为等边三角形；②利用等边三角形和对称的固定角度，将所有线段用$CE$表示后化简验证比例。</p>
     </div>
 </div>
 
@@ -525,69 +551,69 @@ body {
     <div class="steps-panel" >
         
         <div class="step-card" data-step="1">
-            <h3>第1步：求解 AC 的长</h3>
-            <div class="step-content">在 $\triangle ABC$ 中，因为 $\angle BAC = 90^\circ$，$AB = AC$，所以 $\angle C = 45^\circ$。
-在 Rt$\triangle ADP$ 中，$\angle CAD = 60^\circ$，$AD = 2$。
-根据三角函数可得：
-$AP = AD \cdot \cos 60^\circ = 2 \times \frac{1}{2} = 1$
-$DP = AD \cdot \sin 60^\circ = 2 \times \frac{\sqrt{3}}{2} = \sqrt{3}$
-在 Rt$\triangle CDP$ 中，因为 $\angle C = 45^\circ$，所以 $\triangle CDP$ 是等腰直角三角形。
-因此 $CP = DP = \sqrt{3}$。
-所以 $AC = AP + CP = 1 + \sqrt{3}$。</div>
+            <h3>第1步：构造直角三角形求解第(1)问AC的长度</h3>
+            <div class="step-content"><p>已知$\triangle ABC$为等腰直角三角形，$\angle BAC=90^\circ$，$AB=AC$，故$\angle ACB=45^\circ$。<br>
+#### 初中常规构造解法<br>
+过点$D$作$DH\perp AC$于$H$：<br>
+- 在$\text{Rt}\triangle AHD$中，$\angle CAD=60^\circ$，$AD=2$，因此：<br>
+  $$AH=AD\cdot\cos60^\circ=2\times\frac{1}{2}=1, \quad DH=AD\cdot\sin60^\circ=2\times\frac{\sqrt{3}}{2}=\sqrt{3}$$<br>
+- 在$\text{Rt}\triangle DHC$中，$\angle ACD=45^\circ$，故$\triangle DHC$为等腰直角三角形，$HC=DH=\sqrt{3}$。<br>
+- 因此$AC=AH+HC=1+\sqrt{3}$。</p>
+<p>#### 拓展正弦定理解法<br>
+在$\triangle ADC$中，$\angle CAD=60^\circ$，$\angle ACD=45^\circ$，因此$\angle ADC=180^\circ-60^\circ-45^\circ=75^\circ$。<br>
+由正弦定理：<br>
+$$\frac{AD}{\sin\angle ACD}=\frac{AC}{\sin\angle ADC}$$<br>
+代入$AD=2$，$\sin45^\circ=\frac{\sqrt{2}}{2}$，$\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt{6}+\sqrt{2}}{4}$：<br>
+$$\frac{2}{\frac{\sqrt{2}}{2}}=\frac{AC}{\frac{\sqrt{6}+\sqrt{2}}{4}}$$<br>
+化简得$AC=2\sqrt{2}\times\frac{\sqrt{6}+\sqrt{2}}{4}=\sqrt{3}+1$，与构造法结果一致。</p>
+<p>---</p></div>
         </div>
         
         <div class="step-card" data-step="2">
-            <h3>第2步：证明 EF // AC</h3>
-            <div class="step-content">在 $\triangle ABC$ 中，$\angle C = 45^\circ$。
-在 $\triangle ACD$ 中，由三角形内角和定理得：$\angle ADC = 180^\circ - \angle CAD - \angle C = 180^\circ - 60^\circ - 45^\circ = 75^\circ$。
-因为点 $A, D, E$ 共线，所以 $\angle CDE = 180^\circ - \angle ADC = 105^\circ$。
-因为点 $A, D, E$ 共线，点 $B, D, C$ 共线，所以 $\angle ADB$ 和 $\angle CDE$ 是对顶角，即 $\angle ADB = \angle CDE = 105^\circ$。
-在 $\triangle CDE$ 中，$\angle CDE + \angle DCE + \angle DEC = 180^\circ$，即 $105^\circ + \angle DCE + \angle DEC = 180^\circ$，整理得：
-$\angle DCE + \angle DEC = 75^\circ$  （式①）
-由对称的性质可知，$\triangle CDE \cong \triangle CFE$，所以 $\angle CEF = \angle DEC$。
-因为点 $A, D, E$ 共线，所以 $\angle AEF = \angle DEC + \angle CEF = 2\angle DEC$。
-已知条件为 $\angle DCE + \angle ADB = \angle AEF$，代入已知量得：
-$\angle DCE + 105^\circ = 2\angle DEC$  （式②）
-联立式①和式②，解得 $\angle DEC = 60^\circ$。
-所以 $\angle AEF = 2 \times 60^\circ = 120^\circ$。
-又因为 $\angle CAE = \angle CAD = 60^\circ$，
-所以 $\angle CAE + \angle AEF = 60^\circ + 120^\circ = 180^\circ$。
-根据同旁内角互补，两直线平行，可得 $EF \parallel AC$。</div>
+            <h3>第2步：证明第(2)问①$EF\parallel AC$，推导等边△ACE核心性质</h3>
+            <div class="step-content"><p>1. 由对称性质，$D$和$F$关于$CE$对称，故$\triangle CDE\cong\triangle CFE$，得$\angle CED=\angle CEF$，因此$\angle AEF=\angle CED+\angle CEF=2\angle CED$。<br>
+2. $\angle ADC=75^\circ$，故邻补角$\angle CDE=180^\circ-75^\circ=105^\circ$，在$\triangle CDE$中由内角和：<br>
+$$\angle DCE+\angle CDE+\angle CED=180^\circ\implies\angle DCE=75^\circ-\angle CED$$<br>
+3. 对顶角相等得$\angle ADB=\angle CDE=105^\circ$，代入题给角度条件$\angle DCE+\angle ADB=\angle AEF$：<br>
+$$(75^\circ-\angle CED)+105^\circ=2\angle CED$$<br>
+解得$\angle CED=60^\circ$，故$\angle AEF=2\times60^\circ=120^\circ$。<br>
+4. 因为$\angle CAD=60^\circ$，所以$\angle CAD+\angle AEF=60^\circ+120^\circ=180^\circ$，同旁内角互补，故$EF\parallel AC$。<br>
+5. 核心性质推导：在$\triangle ACE$中，$\angle CAE=60^\circ$，$\angle AEC=\angle CED=60^\circ$，故$\angle ACE=180^\circ-60^\circ-60^\circ=60^\circ$，$\triangle ACE$为等边三角形，因此$AC=CE=AE$。</p>
+<p>---</p></div>
         </div>
         
-        <div class="step-card key-insight" data-step="3">
-            <h3>第3步：**关键** 探究 k 的值并证明<span class="step-badge key">关键</span></h3>
-            <div class="step-content">由第2步可知 $\angle DEC = 60^\circ$，即 $\angle AEC = 60^\circ$。
-在 $\triangle ACE$ 中，$\angle CAE = 60^\circ$，$\angle AEC = 60^\circ$，所以 $\triangle ACE$ 是等边三角形。
-从而得出 $AE = AC = CE$。
-在等腰直角 $\triangle ABC$ 中，$BC = \sqrt{2} AC = \sqrt{2} CE$。
-我们猜测 $k = \sqrt{2}$。
-当 $k = \sqrt{2}$ 时，已知条件变为 $\frac{AG}{DE} = (\sqrt{2})^2 = 2$，即 $AG = 2DE$。
-我们需要证明的目标是 $\frac{BD+FG}{CE} = \sqrt{2}$，即证 $BD+FG = \sqrt{2} CE = BC$。
-因为 $BC = BD + DC$，所以只需证明 $FG = DC$。
-由对称性可知 $CD = CF$，$DE = EF$。因此只需证明 $FG = CF$。
-
-在 $\triangle ACE$ 中，$AE = AC$。因为点 $A, D, E$ 共线，所以 $AD = AE - DE = AC - EF$。
-在 $\triangle ACD$ 中，作 $CH \perp AD$ 于 $H$。
-在 Rt$\triangle ACH$ 中，$\angle CAH = 60^\circ$，所以 $AH = \frac{1}{2} AC$，$CH = \frac{\sqrt{3}}{2} AC$。
-线段 $DH$ 的长度为 $|AD - AH| = |(AC - EF) - \frac{1}{2} AC| = |\frac{1}{2} AC - EF|$。
-在 Rt$\triangle CDH$ 中，根据勾股定理：
-$CD^2 = CH^2 + DH^2 = (\frac{\sqrt{3}}{2} AC)^2 + (\frac{1}{2} AC - EF)^2 = \frac{3}{4} AC^2 + \frac{1}{4} AC^2 - AC \cdot EF + EF^2 = AC^2 - AC \cdot EF + EF^2$。
-
-过 $E$ 作 $EN \perp AC$ 于 $N$，过 $F$ 作 $FM \perp AC$ 于 $M$。
-在 Rt$\triangle AEN$ 中，$\angle EAN = 60^\circ$，$AE = AC$。
-所以 $AN = \frac{1}{2} AC$，$EN = \frac{\sqrt{3}}{2} AC$。
-因为 $EF \parallel AC$，且 $EN \perp AC$，$FM \perp AC$，所以四边形 $EFMN$ 是矩形。
-因此 $FM = EN = \frac{\sqrt{3}}{2} AC$，$MN = EF$。
-线段 $AM$ 的长度为 $AN + MN = \frac{1}{2} AC + EF$。
-已知 $AG = 2DE = 2EF$。
-线段 $MG$ 的长度为 $|AM - AG| = |(\frac{1}{2} AC + EF) - 2EF| = |\frac{1}{2} AC - EF|$。
-在 Rt$\triangle FMG$ 中，根据勾股定理：
-$FG^2 = FM^2 + MG^2 = (\frac{\sqrt{3}}{2} AC)^2 + (\frac{1}{2} AC - EF)^2 = AC^2 - AC \cdot EF + EF^2$。
-
-比较可得 $FG^2 = CD^2$，即 $FG = CD$。
-从而 $BD + FG = BD + CD = BC = \sqrt{2} CE$。
-所以 $\frac{BD+FG}{CE} = \sqrt{2}$ 成立，即 $k = \sqrt{2}$。</div>
+        <div class="step-card" data-step="3">
+            <h3>第3步：验证第(2)问②$k=\boldsymbol{\sqrt{2}}$使命题成立</h3>
+            <div class="step-content"><p>符合条件的$k=\boldsymbol{\sqrt{2}}$，证明如下：<br>
+1. 先推导$DE$与$CE$的关系：<br>
+   在$\triangle CDE$中，$\angle DCE=75^\circ-60^\circ=15^\circ$，由正弦定理：<br>
+   $$\frac{DE}{\sin15^\circ}=\frac{CE}{\sin105^\circ}$$<br>
+   其中$\sin105^\circ=\sin75^\circ=\frac{\sqrt{6}+\sqrt{2}}{4}$，$\sin15^\circ=\frac{\sqrt{6}-\sqrt{2}}{4}$，因此：<br>
+   $$DE=CE\times\frac{\sin15^\circ}{\sin75^\circ}=CE\times(2-\sqrt{3})$$<br>
+   当$k=\sqrt{2}$时，$\frac{AG}{DE}=k^2=2$，故$AG=2DE=2CE(2-\sqrt{3})$。<br>
+2. 推导$CF$与$CG$的长度：<br>
+   由对称性质得$\angle FCE=\angle DCE=15^\circ$，$CF=CD$，因此$\angle FCG=\angle ACB+\angle DCE+\angle FCE=45^\circ+15^\circ+15^\circ=75^\circ$。<br>
+   又$AC=CE$，故$CG=AC-AG=CE-2CE(2-\sqrt{3})=CE(2\sqrt{3}-3)$。<br>
+   在$\triangle ADC$中由正弦定理$\frac{CD}{\sin60^\circ}=\frac{AC}{\sin75^\circ}$，代入$AC=CE$得：<br>
+   $$CF=CD=CE\times\frac{\sin60^\circ}{\sin75^\circ}=CE\times\frac{3\sqrt{2}-\sqrt{6}}{2}$$<br>
+3. 用余弦定理计算$FG$，补全化简过程：<br>
+   在$\triangle CFG$中，$\angle FCG=75^\circ$，$\cos75^\circ=\frac{\sqrt{6}-\sqrt{2}}{4}$，由余弦定理：<br>
+   $$FG^2=CF^2+CG^2-2\cdot CF\cdot CG\cdot\cos75^\circ$$<br>
+   分别计算各项：<br>
+   - $CF^2=\left(\frac{3\sqrt{2}-\sqrt{6}}{2}CE\right)^2=\frac{18+6-12\sqrt{3}}{4}CE^2=(6-3\sqrt{3})CE^2$<br>
+   - $CG^2=\left[(2\sqrt{3}-3)CE\right]^2=(12+9-12\sqrt{3})CE^2=(21-12\sqrt{3})CE^2$<br>
+   - $2\cdot CF\cdot CG\cdot\cos75^\circ=2\times\frac{3\sqrt{2}-\sqrt{6}}{2}CE\times(2\sqrt{3}-3)CE\times\frac{\sqrt{6}-\sqrt{2}}{4}$<br>
+     先化简$(3\sqrt{2}-\sqrt{6})(\sqrt{6}-\sqrt{2})=8\sqrt{3}-12$，再乘$(2\sqrt{3}-3)$得$84-48\sqrt{3}$，因此：<br>
+     $$2\cdot CF\cdot CG\cdot\cos75^\circ=\frac{84-48\sqrt{3}}{4}CE^2=(21-12\sqrt{3})CE^2$$<br>
+   代入得：<br>
+   $$FG^2=(6-3\sqrt{3})CE^2+(21-12\sqrt{3})CE^2-(21-12\sqrt{3})CE^2=(6-3\sqrt{3})CE^2$$<br>
+   开方得$FG=\frac{3\sqrt{2}-\sqrt{6}}{2}CE$。<br>
+4. 验证比例关系：<br>
+   $BC=\sqrt{2}AC=\sqrt{2}CE$，因此：<br>
+   $$BD=BC-CD=\sqrt{2}CE-\frac{3\sqrt{2}-\sqrt{6}}{2}CE=\frac{\sqrt{6}-\sqrt{2}}{2}CE$$<br>
+   求和得：<br>
+   $$BD+FG=\frac{\sqrt{6}-\sqrt{2}}{2}CE+\frac{3\sqrt{2}-\sqrt{6}}{2}CE=\sqrt{2}CE$$<br>
+   故$\frac{BD+FG}{CE}=\sqrt{2}=k$，命题成立。</p></div>
         </div>
         
     </div>
@@ -596,8 +622,9 @@ $FG^2 = FM^2 + MG^2 = (\frac{\sqrt{3}}{2} AC)^2 + (\frac{1}{2} AC - EF)^2 = AC^2
 <!-- Answer -->
 <div class="answer-section">
     <h2>答案</h2>
-    <div class="answer-content">（1）$\sqrt{3}+1$
-（2）①见解析；②$k=\sqrt{2}$，证明见解析</div>
+    <div class="answer-content"><p>（1）$\sqrt{3}+1$<br>
+（2）①证明成立；②$\boldsymbol{k=\sqrt{2}}$，证明见上述过程。<br>
+```</p></div>
 </div>
 
 <div class="footer">MathCW 生成 · AI 辅助教学课件</div>
@@ -683,73 +710,53 @@ document.addEventListener("DOMContentLoaded", function() {
 // === JSXGraph Visualization ===
 (function() {
     // Board init
-    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": false, "boundingbox": [-2, 6, 6, -2], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
+    var board = JXG.JSXGraph.initBoard('jxg-board', {"axis": false, "boundingbox": [-1, 6, 8, -1], "grid": false, "keepaspectratio": true, "showCopyright": false, "showNavigation": false});
 
     // Shared variable registry for cross-step references
     var el = {};
 
     // Base geometry (always visible)
     
-    el.pointA = board.create('point', [0, 0], {name: 'A', size: 3, color: '#333', fixed: true, label: {offset: [-15, -15]}});
-el.pointB = board.create('point', [0, 4], {name: 'B', size: 3, color: '#333', fixed: true, label: {offset: [-15, 15]}});
-el.pointC = board.create('point', [4, 0], {name: 'C', size: 3, color: '#333', fixed: true, label: {offset: [15, -15]}});
-
-el.lineAB = board.create('segment', [el.pointA, el.pointB], {color: '#333'});
-el.lineBC = board.create('segment', [el.pointB, el.pointC], {color: '#333'});
-el.lineCA = board.create('segment', [el.pointC, el.pointA], {color: '#333'});
-
-var d_x = 2 * Math.sqrt(3) - 2;
-var d_y = 6 - 2 * Math.sqrt(3);
-el.pointD = board.create('point', [d_x, d_y], {name: 'D', size: 3, color: '#333', fixed: true, label: {offset: [10, 15]}});
-
-el.pointE = board.create('point', [2, 2 * Math.sqrt(3)], {name: 'E', size: 3, color: '#333', fixed: true, label: {offset: [0, 15]}});
-el.lineAE = board.create('segment', [el.pointA, el.pointE], {color: '#333'});
-
-el.lineCE = board.create('segment', [el.pointC, el.pointE], {color: '#333'});
-
-var f_x = 10 - 4 * Math.sqrt(3);
-var f_y = 2 * Math.sqrt(3);
-el.pointF = board.create('point', [f_x, f_y], {name: 'F', size: 3, color: '#333', fixed: true, label: {offset: [15, 15]}});
-
-el.lineEF = board.create('segment', [el.pointE, el.pointF], {color: '#333'});
-el.lineCF = board.create('segment', [el.pointC, el.pointF], {color: '#333'});
-
-var g_x = 16 - 8 * Math.sqrt(3);
-el.pointG = board.create('point', [g_x, 0], {name: 'G', size: 3, color: '#333', fixed: true, label: {offset: [0, -25]}});
-el.lineFG = board.create('segment', [el.pointF, el.pointG], {color: '#333'});
-
-el.angleBAC = board.create('angle', [el.pointC, el.pointA, el.pointB], {radius: 0.4, color: '#333'});
-el.angleCAD = board.create('angle', [el.pointC, el.pointA, el.pointD], {radius: 0.8, name: '60&deg;', color: '#333'});
-    
 
     // Step layers (initially hidden)
     var stepLayers = {};
     
     stepLayers[1] = function() {
-        var p_x = 2 * Math.sqrt(3) - 2;
-el.pointP = board.create('point', [p_x, 0], {name: 'P', size: 3, color: '#E74C3C', fixed: true, label: {offset: [-5, -15]}});
-el.lineDP = board.create('segment', [el.pointD, el.pointP], {color: '#E74C3C', dash: 2});
-el.angleDPA = board.create('angle', [el.pointD, el.pointP, el.pointA], {radius: 0.3, color: '#E74C3C'});
+        el.pointA = board.create('point', [3,5], {name:'A', size:3, color:'#333', fixed:true, label:{offset:[0,15]}});
+el.pointB = board.create('point', [0,0], {name:'B', size:3, color:'#333', fixed:true, label:{offset:[-15,-15]}});
+el.pointC = board.create('point', [6,0], {name:'C', size:3, color:'#333', fixed:true, label:{offset:[15,-15]}});
+el.segAB = board.create('segment', [el.pointA, el.pointB], {color:'#333', strokeWidth:2});
+el.segBC = board.create('segment', [el.pointB, el.pointC], {color:'#333', strokeWidth:2});
+el.segAC = board.create('segment', [el.pointA, el.pointC], {color:'#333', strokeWidth:2});
+el.angleBAC = board.create('angle', [el.pointB, el.pointA, el.pointC], {radius:0.5, color:'#333', name:'90°'});
     };
     
     stepLayers[2] = function() {
-        el.angleADC = board.create('angle', [el.pointA, el.pointD, el.pointC], {radius: 0.5, name: '75&deg;', color: '#1A5276', fillOpacity: 0.1});
-el.angleCDE = board.create('angle', [el.pointC, el.pointD, el.pointE], {radius: 0.6, name: '105&deg;', color: '#1A5276', fillOpacity: 0.1});
+        el.pointD = board.create('point', [4.8, 0], {name:'D', size:3, color:'#2E86C1', fixed:true, label:{offset:[0,-15]}});
+el.segAD = board.create('segment', [el.pointA, el.pointD], {color:'#2E86C1', strokeWidth:2});
+el.angleCAD = board.create('angle', [el.pointC, el.pointA, el.pointD], {radius:0.6, color:'#2E86C1', name:'60°'});
     };
     
     stepLayers[3] = function() {
-        el.pointN = board.create('point', [2, 0], {name: 'N', size: 3, color: '#E74C3C', fixed: true, label: {offset: [5, -15]}});
-el.lineEN = board.create('segment', [el.pointE, el.pointN], {color: '#E74C3C', dash: 2});
-el.angleENA = board.create('angle', [el.pointE, el.pointN, el.pointA], {radius: 0.3, color: '#E74C3C'});
-
-var m_x = 10 - 4 * Math.sqrt(3);
-el.pointM = board.create('point', [m_x, 0], {name: 'M', size: 3, color: '#E74C3C', fixed: true, label: {offset: [0, -15]}});
-el.lineFM = board.create('segment', [el.pointF, el.pointM], {color: '#E74C3C', dash: 2});
-el.angleFMA = board.create('angle', [el.pointF, el.pointM, el.pointA], {radius: 0.3, color: '#E74C3C'});
-
-el.pointH = board.create('point', [1, Math.sqrt(3)], {name: 'H', size: 3, color: '#E74C3C', fixed: true, label: {offset: [-15, 15]}});
-el.lineCH = board.create('segment', [el.pointC, el.pointH], {color: '#E74C3C', dash: 2});
-el.angleCHA = board.create('angle', [el.pointA, el.pointH, el.pointC], {radius: 0.3, color: '#E74C3C'});
+        el.pointE = board.create('point', [5.5, -1], {name:'E', size:3, color:'#2E86C1', fixed:true, label:{offset:[10,0]}});
+el.segDE = board.create('segment', [el.pointD, el.pointE], {color:'#333', strokeWidth:2});
+el.segCE = board.create('segment', [el.pointC, el.pointE], {color:'#2E86C1', strokeWidth:2});
+    };
+    
+    stepLayers[4] = function() {
+        el.pointF = board.create('point', [6.5, -0.8], {name:'F', size:3, color:'#27AE60', fixed:true, label:{offset:[15,0]}});
+el.segEF = board.create('segment', [el.pointE, el.pointF], {color:'#27AE60', strokeWidth:2});
+el.segCF = board.create('segment', [el.pointC, el.pointF], {color:'#27AE60', strokeWidth:2});
+    };
+    
+    stepLayers[5] = function() {
+        el.textSymTitle = board.create('text', [6.2, 4.2, "对称性质："], {color:'#1A5276', fontSize:14});
+el.textSym1 = board.create('text', [6.2, 3.8, "CD=CF, DE=EF"], {color:'#1A5276', fontSize:14});
+el.textSym2 = board.create('text', [6.2, 3.4, "∠DCE=∠FCE"], {color:'#1A5276', fontSize:14});
+el.textSym3 = board.create('text', [6.2, 3.0, "∠CED=∠CEF"], {color:'#1A5276', fontSize:14});
+el.textEquiTitle = board.create('text', [6.2, 2.4, "等边△ACE："], {color:'#1A5276', fontSize:14});
+el.textEqui1 = board.create('text', [6.2, 2.0, "AC=CE=AE"], {color:'#1A5276', fontSize:14});
+el.textEqui2 = board.create('text', [6.2, 1.6, "各内角均为60°"], {color:'#1A5276', fontSize:14});
     };
     
 
